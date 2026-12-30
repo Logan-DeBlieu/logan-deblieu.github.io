@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logan DeBlieu, Unity and C# game developer</title>
+<meta name="description" content="Portfolio of Logan DeBlieu, a Unity and C# game developer in Austin, Texas.">
+<meta property="og:title" content="Logan DeBlieu, Unity and C# game developer">
+<meta property="og:description" content="Commercial slot games, online multiplayer and training simulations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#32164a;--deep:#220d35;--honey:#ffc331;--ink:#281a33;--soft:#665b70;--teal:#00697a;--mist:#f1f4f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:400 1.0625rem/1.6 Figtree,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0 0 .8em;max-width:62ch}
+a{color:var(--teal);font-weight:600;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px;box-shadow:0 0 0 3px var(--deep)}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+header{background:var(--plum);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding:1.3rem 0}
+header a{color:#fff}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(1.5rem,4vw,3.5rem) 0 clamp(3rem,6vw,5rem)}
+h1{font-size:clamp(2.7rem,6vw,4.6rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1.2rem}
+.hero p{font-size:1.15rem;color:#eadff3}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;background:var(--deep);border-radius:14px}
+.reel{overflow:hidden;aspect-ratio:16/27;position:relative;background:#120520}
+.reel:first-child{border-radius:7px 0 0 7px}.reel:last-child{border-radius:0 7px 7px 0}
+.strip{position:absolute;inset:0;will-change:transform}
+.tile{height:100%;background-size:cover;background-repeat:no-repeat}
+.tile img{display:block;height:100%;width:calc(300% + 12px);max-width:none;object-fit:cover}
+.reel:nth-child(2) img{margin-left:calc(-100% - 6px)}.reel:nth-child(3) img{margin-left:calc(-200% - 12px)}
+.panel{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1rem;min-height:3.2rem}
+.panel a{font-size:1.15rem}
+.spin{font:700 1.15rem Gabarito,"Trebuchet MS",sans-serif;background:var(--honey);color:var(--deep);border:0;border-radius:999px;padding:.75rem 1.9rem;cursor:pointer;flex:none}
+.spin:active{transform:translateY(2px)}.spin:disabled{opacity:.6;cursor:default}
+main section{padding:clamp(3rem,7vw,5.5rem) 0}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.01em;margin-bottom:.5rem}
+.lead{color:var(--soft);margin-bottom:2.6rem}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-bottom:clamp(2.6rem,6vw,4.5rem);scroll-margin-top:1rem}
+.feat:last-child{margin-bottom:0}
+.feat h3{font-size:clamp(1.45rem,2.6vw,1.9rem);margin-bottom:.4rem}
+.tech{color:var(--soft)}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:var(--deep);cursor:zoom-in;overflow:hidden;font:inherit}
+.shot img{display:block;width:100%;height:auto;color:#fff}
+.feat .tall img{height:400px;object-fit:contain}
+.shot span{position:absolute;left:0;bottom:0;background:var(--deep);color:#fff;padding:.35rem .8rem;font-size:.92rem;font-weight:600}
+.shot:hover span{background:var(--honey);color:var(--deep)}
+.mist{background:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2.4rem 2rem}
+.small .shot img{aspect-ratio:16/9;object-fit:cover}
+.small h3{font-size:1.3rem;margin:1rem 0 .4rem}.small p{margin-bottom:.4rem}.small{scroll-margin-top:1rem}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:.5rem 3rem;padding:2rem 0;border-top:2px solid var(--ink)}
+.job h3{font-size:1.4rem}
+ul{margin:0;padding-left:1.1rem;max-width:66ch}li{margin-bottom:.55rem}
+footer{background:var(--plum);color:#fff;padding:clamp(3rem,6vw,4.5rem) 0}
+.about{display:grid;grid-template-columns:200px 1fr;gap:2.5rem;align-items:center}
+.about img{width:200px;height:200px;object-fit:cover;border-radius:50%;background:var(--deep)}
+footer a{color:var(--honey)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin-top:1.2rem}
+dialog{border:0;padding:0;background:var(--deep);color:#fff;width:min(1200px,96vw);max-width:none;max-height:96vh}
+dialog::backdrop{background:rgba(20,6,32,.85)}
+dialog img{display:block;width:100%;height:min(76vh,720px);object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;padding:.8rem 1rem}
+.bar a{color:var(--honey);margin-left:.8rem}
+.bar button{font:600 1rem Figtree,sans-serif;background:none;color:#fff;border:2px solid #8b74a0;border-radius:999px;padding:.4rem 1.1rem;cursor:pointer}
+.bar button:hover{border-color:var(--honey)}
+@media(max-width:800px){.hero,.feat,.job,.about{grid-template-columns:minmax(0,1fr)}.feat .tall img{height:340px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Main"><a href="#slots">Slot games</a><a href="#personal">Personal projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div class="hero">
+<div><h1>Logan DeBlieu</h1><p>I'm a Unity and C# game developer in Austin, Texas. I've built commercial slot games at Everi and IGT, training simulations for the US Navy at Lockheed Martin, and an online multiplayer card game of my own.</p></div>
+<div><div class="reels" id="reels" aria-hidden="true"></div>
+<div class="panel"><a id="won" href="#triple-honey-hustle" aria-live="polite">See Triple Honey Hustle™</a><button class="spin" id="spin" type="button">Spin</button></div></div>
+</div></div></header>
+<main>
+<section id="slots"><div class="wrap"><h2>Slot games</h2><p class="lead">Commercial titles I developed at Everi, now part of IGT.</p><article class="feat" id="triple-honey-hustle"><button class="shot wide" type="button" data-t="Triple Honey Hustle™" data-i="[&quot;triple-honey-hustle-2&quot;, &quot;triple-honey-hustle-3&quot;, &quot;triple-honey-hustle-4&quot;, &quot;triple-honey-hustle-5&quot;, &quot;triple-honey-hustle-6&quot;, &quot;triple-honey-hustle&quot;]"><img src="images/triple-honey-hustle-2.jpg" width="1280" height="720" loading="lazy" alt="Triple Honey Hustle™"><span>View 6 images</span></button><div><h3>Triple Honey Hustle™</h3><p class="tech">Everi. Unity, C#.</p><p>A three-pot slot with a cozy bee and bear theme, and Everi&#x27;s first use of 3D accumulators. The pots are interactive hives that grow in size and bee activity until they burst and trigger any mix of three bonuses.</p><p>Landing six Honey Coins starts a 15-reel Hold and Spin for the Grand prize.</p><p><a href="https://youtu.be/qPYmM_lpnFg">Watch Triple Honey Hustle on YouTube</a></p></div></article><article class="feat" id="big-bubble"><button class="shot tall" type="button" data-t="Big Bubble™" data-i="[&quot;big-bubble-1&quot;, &quot;big-bubble-2&quot;, &quot;big-bubble-3&quot;, &quot;big-bubble-4&quot;, &quot;big-bubble-5&quot;]"><img src="images/big-bubble-1.jpg" width="275" height="275" loading="lazy" alt="Big Bubble™"><span>View 5 images</span></button><div><h3>Big Bubble™</h3><p class="tech">Everi. JavaScript.</p><p>A slot game with no reels. Players pop rising bubbles to place a bet, and a bubble that reaches the surface pops on its own and shows the prize they missed.</p><p>I was lead developer. I also built the bubble generator by myself: it keeps the screen stocked with bubbles to pop and makes sure none of them overlap. The game includes the Puffer Pick, Jelly and Clam bonuses.</p><p><a href="https://www.youtube.com/watch?v=eXm5_3fUTOM">Watch Big Bubble on YouTube</a></p></div></article><article class="feat" id="money-bomb"><button class="shot tall" type="button" data-t="Smokin&#x27; Hot Stuff: Money Bomb" data-i="[&quot;money-bomb-2&quot;, &quot;money-bomb-1&quot;, &quot;money-bomb-3&quot;, &quot;money-bomb-4&quot;]"><img src="images/money-bomb-2.jpg" width="480" height="700" loading="lazy" alt="Smokin&#x27; Hot Stuff: Money Bomb"><span>View 4 images</span></button><div><h3>Smokin&#x27; Hot Stuff: Money Bomb</h3><p class="tech">IGT. Main developer.</p><p>A pair of installments in the Smokin&#x27; Hot Stuff franchise, with classic slot gameplay. I was the main developer on both.</p></div></article><article class="feat" id="high-voltage-link"><button class="shot wide" type="button" data-t="High Voltage Link" data-i="[&quot;high-voltage-link-1&quot;, &quot;high-voltage-link-2&quot;]"><img src="images/high-voltage-link-1.jpg" width="1280" height="720" loading="lazy" alt="High Voltage Link"><span>View 2 images</span></button><div><h3>High Voltage Link</h3><p class="tech">Everi. JavaScript, XML.</p><p>A lightning-themed slot game, shown at the Indian Gaming Tradeshow in 2023 and later on casino floors in Las Vegas.</p><p><a href="https://www.youtube.com/watch?v=bc2cUN88VUI">Watch the tradeshow preview</a></p><p><a href="https://www.youtube.com/watch?v=tS_nfIVPFHw">Watch it played in Las Vegas</a></p></div></article></div></section>
+<section id="personal" class="mist"><div class="wrap"><h2>Personal projects</h2><p class="lead">Games I've made outside of work.</p><article class="feat" id="double-solitaire"><button class="shot wide" type="button" data-t="Double Solitaire" data-i="[&quot;double-solitaire-1&quot;, &quot;double-solitaire-2&quot;, &quot;double-solitaire-3&quot;, &quot;double-solitaire-4&quot;]"><img src="images/double-solitaire-1.jpg" width="1400" height="788" loading="lazy" alt="Double Solitaire"><span>View 4 images</span></button><div><h3>Double Solitaire</h3><p class="tech">Personal project. Unity 2D, C#, online multiplayer.</p><p>A head-to-head card game based on one my family loves to play. Two players each run their own game of Klondike and race to fill a shared set of ace piles.</p><p>It supports full online multiplayer, so the two players can be on opposite sides of the country.</p></div></article><article class="feat" id="benevolent-darkness"><button class="shot wide" type="button" data-t="Benevolent Darkness" data-i="[&quot;benevolent-darkness-1&quot;, &quot;benevolent-darkness-2&quot;, &quot;benevolent-darkness-3&quot;]"><img src="images/benevolent-darkness-1.jpg" width="1400" height="788" loading="lazy" alt="Benevolent Darkness"><span>View 3 images</span></button><div><h3>Benevolent Darkness</h3><p class="tech">Personal project. Unity 2D, C#.</p><p>A 2D stealth game inspired by the original Thief and Dishonored. You play a thief with magical abilities who has to sneak in, steal what she came for and get out without being caught.</p><p>Art by Maylene Ferrin.</p></div></article><article class="feat" id="unreal"><button class="shot wide" type="button" data-t="Multiplayer shooter and environments" data-i="[&quot;unreal-shooter-2&quot;, &quot;unreal-shooter-1&quot;, &quot;unreal-shooter-3&quot;, &quot;unreal-shooter-4&quot;, &quot;unreal-shooter-5&quot;, &quot;unreal-shooter-6&quot;, &quot;castle-1&quot;, &quot;castle-2&quot;, &quot;castle-3&quot;]"><img src="images/unreal-shooter-2.jpg" width="1400" height="761" loading="lazy" alt="Multiplayer shooter and environments"><span>View 9 images</span></button><div><h3>Multiplayer shooter and environments</h3><p class="tech">Personal project. Unreal Engine, C++, Blueprints.</p><p>An online first-person shooter based on Screen Cheat, which I used to carry my Unity knowledge over to Unreal. I worked in C++ and Blueprints side by side, and built a castle environment along the way.</p></div></article></div></section>
+<section id="student"><div class="wrap"><h2>Student work and small tools</h2><p class="lead">Earlier Unity projects, several of them built with classmates.</p><div class="grid"><article class="small" id="csi-simulator"><button class="shot wide" type="button" data-t="CSI Simulator" data-i="[&quot;csi-simulator&quot;]"><img src="images/csi-simulator.jpg" width="1400" height="788" loading="lazy" alt="CSI Simulator"><span>View image</span></button><h3>CSI Simulator</h3><p>A crime scene investigation simulator that teaches students how to navigate and survey a scene. Made with Jeremy Crampton, Timothy Bomba and Tyler Bendel.</p><p class="tech">Unity 3D, C#</p></article><article class="small" id="marble-bash"><button class="shot wide" type="button" data-t="Marble Bash" data-i="[&quot;marble-bash-1&quot;, &quot;marble-bash-2&quot;]"><img src="images/marble-bash-1.jpg" width="1400" height="788" loading="lazy" alt="Marble Bash"><span>View 2 images</span></button><h3>Marble Bash</h3><p>Roll a marble through obstacle courses against the clock. Our take on Marble Blast Gold, made with Jeremy Crampton and other classmates.</p><p class="tech">Unity 3D, C#</p></article><article class="small" id="death-machine"><button class="shot wide" type="button" data-t="Death Machine" data-i="[&quot;death-machine&quot;]"><img src="images/death-machine.jpg" width="1400" height="788" loading="lazy" alt="Death Machine"><span>View image</span></button><h3>Death Machine</h3><p>A first-person shooter set in an alien battle arena full of killer robots. Made with classmates.</p><p class="tech">Unity 3D</p></article><article class="small" id="town-of-salem-tool"><button class="shot wide" type="button" data-t="Town of Salem Tool" data-i="[&quot;town-of-salem-tool-2&quot;, &quot;town-of-salem-tool-1&quot;]"><img src="images/town-of-salem-tool-2.jpg" width="1400" height="798" loading="lazy" alt="Town of Salem Tool"><span>View 2 images</span></button><h3>Town of Salem Tool</h3><p>Two companion tools that help Town of Salem players convincingly fake a different role.</p><p class="tech">Unity 2D</p></article><article class="small" id="anagram-finder"><button class="shot wide" type="button" data-t="Anagram Finder" data-i="[&quot;anagram-finder&quot;]"><img src="images/anagram-finder.jpg" width="1104" height="694" loading="lazy" alt="Anagram Finder"><span>View image</span></button><h3>Anagram Finder</h3><p>Finds anagrams of any word or phrase. Inspired by years of watching films lean on them.</p><p class="tech">Unity 2D</p></article></div></div></section>
+<section id="experience" class="mist"><div class="wrap"><h2>Experience</h2><p class="lead">The full history is on LinkedIn.</p>
+<div class="job"><div><h3>SW Developer III</h3><p>IGT (Everi Holdings Inc.), Austin<br>May 2022 to July 2026</p></div><ul>
+<li>Chosen as the studio's first developer to build a complete game in Unity, after about two years working in its JavaScript framework.</li>
+<li>Led Unity presentations and hands-on workshops that helped more than 20 developers move to the new pipeline.</li>
+<li>Repaired about a dozen reusable Unity packages by modernizing the studio's wrapper system.</li></ul></div>
+<div class="job"><div><h3>Programmer Analyst</h3><p>Lockheed Martin, Moorestown, NJ<br>September 2019 to April 2022</p></div><ul>
+<li>Developed more than a dozen US Navy training simulations in Unity and C#, from requirements through delivery, often as the only developer on the project.</li>
+<li>Finished every project on time, with 40% early delivery.</li>
+<li>Worked in SQL, Angular and HTML on websites backed by databases. The simulations themselves can't be shown here.</li></ul></div>
+<div class="job"><div><h3>BS, Game Design</h3><p>Wilmington University, 2019</p></div><ul><li>Dean's List with a 3.85 GPA.</li><li>Second place at the 2019 Cecil Con Game Jam, a 24-hour competition.</li></ul></div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap about"><img src="images/logan-deblieu.jpg" width="200" height="200" loading="lazy" alt="Logan DeBlieu"><div><h2>Get in touch</h2><p>I'm looking for Unity and C# roles in Austin or remote.</p>
+<div class="links"><a href="mailto:logandeblieu@gmail.com">logandeblieu@gmail.com</a><a href="https://www.linkedin.com/in/logan-deblieu-6358ab227">LinkedIn</a><a href="https://github.com/OrangeKomodo">GitHub</a></div></div></div></footer>
+<dialog id="box" aria-label="Project images"><img id="bi" alt=""><div class="bar"><span><span id="bt"></span> <a id="cr" target="_blank" rel="noopener"></a></span><span><button type="button" id="prev">Previous</button> <button type="button" id="next">Next</button> <button type="button" id="close">Close</button></span></div></dialog>
+<script>
+// Each reel holds one third of every picture, so the image only comes together when all three stop on the same project.
+const R=[["triple-honey-hustle", "Triple Honey Hustle™", "triple-honey-hustle-2", "50%"], ["double-solitaire", "Double Solitaire", "double-solitaire-1", "50%"], ["big-bubble", "Big Bubble™", "big-bubble-1", "62%"], ["benevolent-darkness", "Benevolent Darkness", "benevolent-darkness-1", "50%"], ["marble-bash", "Marble Bash", "marble-bash-2", "50%"], ["unreal", "Unreal environments", "profile-banner", "50%"], ["csi-simulator", "CSI Simulator", "csi-simulator", "50%"], ["town-of-salem-tool", "Town of Salem Tool", "town-of-salem-tool-1", "50%"]], box=document.getElementById('reels'), won=document.getElementById('won'), btn=document.getElementById('spin');
+let cur=0;
+const tile=i=>{const d=document.createElement('div');d.className='tile';const m=new Image();m.src='images/'+R[i][2]+'.jpg';m.alt='';m.style.objectPosition='50% '+R[i][3];d.append(m);return d};
+const strips=[0,1,2].map(()=>{const r=document.createElement('div'),s=document.createElement('div');r.className='reel';s.className='strip';s.append(tile(0));r.append(s);box.append(r);return s});
+btn.onclick=async()=>{
+  const next=(cur+1+Math.floor(Math.random()*(R.length-1)))%R.length, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.disabled=true;
+  await Promise.all(strips.map((s,k)=>{
+    const seq=[next];
+    if(!still)for(let i=0;i<6+k*3;i++)seq.push((next+1+i*(k+1))%R.length);
+    seq.push(cur);
+    s.replaceChildren(...seq.map(tile));
+    const a=s.animate([{transform:`translateY(-${(seq.length-1)*100}%)`},{transform:'translateY(0)'}],{duration:still?0:1300+k*550,easing:'cubic-bezier(.2,.7,.2,1.03)'});
+    return a.finished.then(()=>s.replaceChildren(tile(next)));
+  }));
+  cur=next;won.href='#'+R[cur][0];won.textContent='See '+R[cur][1];btn.disabled=false;
+};
+const dlg=document.getElementById('box'),bi=document.getElementById('bi'),bt=document.getElementById('bt'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const C={"triple-honey-hustle-2": ["Shinobi Slots", "d7J1MVw1was"], "triple-honey-hustle-3": ["Common Cents Scratchin", "VigXtnPbyCU"], "triple-honey-hustle-4": ["Vegas Albert", "IfpMOo1rR4M"], "triple-honey-hustle-5": ["luv2bonus", "qPYmM_lpnFg"], "triple-honey-hustle-6": ["DG Production", "nF5YUmxHQOA"]},cr=document.getElementById('cr');
+let L=[],n=0,T='';
+const show=()=>{bi.src='images/'+L[n]+'.jpg';bi.alt=T+', image '+(n+1);bt.textContent=T+(L.length>1?', '+(n+1)+' of '+L.length:'');pv.hidden=nx.hidden=L.length<2;const c=C[L[n]];cr.hidden=!c;if(c){cr.href='https://www.youtube.com/watch?v='+c[1];cr.textContent='Image from '+c[0]+' on YouTube'}};
+const go=d=>{n=(n+d+L.length)%L.length;show()};
+document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{L=JSON.parse(b.dataset.i);T=b.dataset.t;n=0;show();dlg.showModal()});
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);document.getElementById('close').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+</script>
+</body></html>
