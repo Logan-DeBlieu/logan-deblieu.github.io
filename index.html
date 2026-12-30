@@ -68,6 +68,13 @@ footer a{color:var(--honey)}
 dialog{border:0;padding:0;background:var(--deep);color:#fff;width:min(1200px,96vw);max-width:none;max-height:96vh}
 dialog::backdrop{background:rgba(20,6,32,.85)}
 dialog img{display:block;width:100%;height:min(76vh,720px);object-fit:contain}
+.stage{position:relative}
+.stage,.bar button,.spin,.shot{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;padding:0;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:rgba(34,13,53,.82);color:#fff;cursor:pointer}
+.arrow[hidden]{display:none}.arrow.left{left:14px}.arrow.right{right:14px}
+.arrow:hover{background:var(--honey);border-color:var(--honey);color:var(--deep)}
+.arrow svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.arrow{width:44px;height:44px}.arrow.left{left:8px}.arrow.right{right:8px}}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;padding:.8rem 1rem}
 .bar a{color:var(--honey);margin-left:.8rem}
 .bar button{font:600 1rem Figtree,sans-serif;background:none;color:#fff;border:2px solid #8b74a0;border-radius:999px;padding:.4rem 1.1rem;cursor:pointer}
@@ -102,7 +109,7 @@ dialog img{display:block;width:100%;height:min(76vh,720px);object-fit:contain}
 </main>
 <footer id="contact"><div class="wrap about"><img src="images/logan-deblieu.jpg" width="200" height="200" loading="lazy" alt="Logan DeBlieu"><div><h2>Get in touch</h2><p>I'm looking for Unity and C# roles in Austin or remote.</p>
 <div class="links"><a href="mailto:logandeblieu@gmail.com">logandeblieu@gmail.com</a><a href="https://www.linkedin.com/in/logan-deblieu-6358ab227">LinkedIn</a><a href="https://github.com/OrangeKomodo">GitHub</a></div></div></div></footer>
-<dialog id="box" aria-label="Project images"><img id="bi" alt=""><div class="bar"><span><span id="bt"></span> <a id="cr" target="_blank" rel="noopener"></a></span><span><button type="button" id="prev">Previous</button> <button type="button" id="next">Next</button> <button type="button" id="close">Close</button></span></div></dialog>
+<dialog id="box" aria-label="Project images"><div class="stage"><img id="bi" alt=""><button class="arrow left" type="button" id="al" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="arrow right" type="button" id="ar" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div><div class="bar"><span><span id="bt"></span> <a id="cr" target="_blank" rel="noopener"></a></span><span><button type="button" id="prev">Previous</button> <button type="button" id="next">Next</button> <button type="button" id="close">Close</button></span></div></dialog>
 <script>
 // Each reel holds one third of every picture, so the image only comes together when all three stop on the same project.
 const R=[["triple-honey-hustle", "Triple Honey Hustle™", "triple-honey-hustle-2", "50%"], ["double-solitaire", "Double Solitaire", "double-solitaire-1", "50%"], ["big-bubble", "Big Bubble™", "big-bubble-1", "62%"], ["benevolent-darkness", "Benevolent Darkness", "benevolent-darkness-1", "50%"], ["marble-bash", "Marble Bash", "marble-bash-2", "50%"], ["unreal", "Unreal environments", "profile-banner", "50%"], ["csi-simulator", "CSI Simulator", "csi-simulator", "50%"], ["town-of-salem-tool", "Town of Salem Tool", "town-of-salem-tool-1", "50%"]], box=document.getElementById('reels'), won=document.getElementById('won'), btn=document.getElementById('spin');
@@ -124,13 +131,13 @@ btn.onclick=async()=>{
   }));
   cur=next;recent.push(next);if(recent.length>3)recent.shift();won.href='#'+R[cur][0];won.textContent='See '+R[cur][1];btn.disabled=false;
 };
-const dlg=document.getElementById('box'),bi=document.getElementById('bi'),bt=document.getElementById('bt'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const dlg=document.getElementById('box'),bi=document.getElementById('bi'),bt=document.getElementById('bt'),pv=document.getElementById('prev'),nx=document.getElementById('next'),al=document.getElementById('al'),ar=document.getElementById('ar');
 const C={"triple-honey-hustle-2": ["Shinobi Slots", "d7J1MVw1was"], "triple-honey-hustle-3": ["Common Cents Scratchin", "VigXtnPbyCU"], "triple-honey-hustle-4": ["Vegas Albert", "IfpMOo1rR4M"], "triple-honey-hustle-5": ["luv2bonus", "qPYmM_lpnFg"], "triple-honey-hustle-6": ["DG Production", "nF5YUmxHQOA"]},cr=document.getElementById('cr');
 let L=[],n=0,T='';
-const show=()=>{bi.src='images/'+L[n]+'.jpg';bi.alt=T+', image '+(n+1);bt.textContent=T+(L.length>1?', '+(n+1)+' of '+L.length:'');pv.hidden=nx.hidden=L.length<2;const c=C[L[n]];cr.hidden=!c;if(c){cr.href='https://www.youtube.com/watch?v='+c[1];cr.textContent='Image from '+c[0]+' on YouTube'}};
+const show=()=>{bi.src='images/'+L[n]+'.jpg';bi.alt=T+', image '+(n+1);bt.textContent=T+(L.length>1?', '+(n+1)+' of '+L.length:'');pv.hidden=nx.hidden=al.hidden=ar.hidden=L.length<2;const c=C[L[n]];cr.hidden=!c;if(c){cr.href='https://www.youtube.com/watch?v='+c[1];cr.textContent='Image from '+c[0]+' on YouTube'}};
 const go=d=>{n=(n+d+L.length)%L.length;show()};
 document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{L=JSON.parse(b.dataset.i);T=b.dataset.t;n=0;show();dlg.showModal()});
-pv.onclick=()=>go(-1);nx.onclick=()=>go(1);document.getElementById('close').onclick=()=>dlg.close();
+pv.onclick=al.onclick=()=>go(-1);nx.onclick=ar.onclick=()=>go(1);document.getElementById('close').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 dlg.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
 </script>
